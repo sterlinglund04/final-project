@@ -1,0 +1,397 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Cinema Matchmaker</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: #242424;
+            color: #F5EFE3;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px 20px;
+        }
+
+        h1 {
+            font-family: Georgia, serif;
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #C5A46D;
+            font-family: Georgia, serif;
+            font-style: italic;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 30px;
+            background-color: #F5EFE3;
+            color: #242424;
+            border-radius: 12px;
+            border-top: 6px solid #711F2D;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            color: #711F2D;
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 1px solid #999;
+            border-radius: 6px;
+            background-color: white;
+            color: #242424;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 6px;
+            background-color: #711F2D;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #521522;
+        }
+
+        .surprise {
+            background-color: transparent;
+            color: #711F2D;
+            border: 2px solid #711F2D;
+            margin-top: 10px;
+        }
+
+        .surprise:hover {
+            background-color: #E8D8C8;
+        }
+
+        .ticket {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            border: 2px dashed #711F2D;
+            background-color: #FFF9EE;
+            text-align: center;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+
+        .ticket h2 {
+            font-family: Georgia, serif;
+            color: #711F2D;
+        }
+
+        .ticket-label {
+            letter-spacing: 3px;
+            font-size: 12px;
+            color: #711F2D;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+        }
+
+        footer a {
+            color: #F5EFE3;
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                margin: 15px;
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <p>FOR THE LOVE OF FILM PRESENTS</p>
+        <h1>The Cinema Matchmaker</h1>
+        <p>Every mood deserves a movie.</p>
+    </header>
+
+    <div class="container">
+
+        <label for="company">Who's watching?</label>
+        <select id="company">
+            <option value="alone">Solo movie night</option>
+            <option value="friends">With friends</option>
+        </select>
+
+        <label for="mood">What mood are you in?</label>
+        <select id="mood">
+            <option value="any">Any mood</option>
+            <option value="emotional">Emotional</option>
+            <option value="lighthearted">Lighthearted</option>
+            <option value="thoughtful">Thought-provoking</option>
+            <option value="inspired">Inspired</option>
+        </select>
+
+        <label for="genre">Preferred genre</label>
+        <select id="genre">
+            <option value="any">Any genre</option>
+            <option value="musical">Musical</option>
+            <option value="drama">Drama</option>
+            <option value="comedy">Comedy</option>
+        </select>
+
+        <label for="runtime">How much time do you have?</label>
+        <select id="runtime">
+            <option value="any">Any length</option>
+            <option value="short">Under 2 hours</option>
+            <option value="long">2 hours or more</option>
+        </select>
+
+        <button onclick="recommendMovie(false)">
+            Find My Movie
+        </button>
+
+        <button class="surprise" onclick="recommendMovie(true)">
+            Surprise Me
+        </button>
+
+        <div class="ticket" id="result" aria-live="polite">
+            <p class="ticket-label">YOUR MOVIE TICKET</p>
+            <h2 id="movieTitle"></h2>
+            <p id="movieDetails"></p>
+            <p id="movieDescription"></p>
+            <p id="movieReason"></p>
+        </div>
+
+    </div>
+
+    <footer>
+        <a href="scratch.html">Back to For the Love of Film</a>
+        <p>Created by Sterling Lund in collaboration with AI.</p>
+    </footer>
+
+    <script>
+        const movies = [
+            {
+                title: "La La Land",
+                genre: "musical",
+                runtime: 128,
+                mood: "emotional",
+                company: "alone",
+                description: "A bittersweet celebration of love, ambition, and artistic dreams."
+            },
+            {
+                title: "Chicago",
+                genre: "musical",
+                runtime: 113,
+                mood: "lighthearted",
+                company: "friends",
+                description: "A dazzling musical filled with sharp satire, memorable songs, and theatrical performances."
+            },
+            {
+                title: "West Side Story (2021)",
+                genre: "musical",
+                runtime: 156,
+                mood: "emotional",
+                company: "alone",
+                description: "A visually stunning musical exploring love, conflict, and belonging."
+            },
+            {
+                title: "The Perks of Being a Wallflower",
+                genre: "drama",
+                runtime: 103,
+                mood: "emotional",
+                company: "alone",
+                description: "An intimate coming-of-age story about friendship, identity, and finding your place."
+            },
+            {
+                title: "Whiplash",
+                genre: "drama",
+                runtime: 106,
+                mood: "inspired",
+                company: "alone",
+                description: "An intense exploration of ambition, artistic excellence, and the cost of perfection."
+            },
+            {
+                title: "The Truman Show",
+                genre: "comedy",
+                runtime: 103,
+                mood: "thoughtful",
+                company: "friends",
+                description: "A clever satire that raises fascinating questions about freedom, media, and reality."
+            },
+            {
+                title: "Waiting for Guffman",
+                genre: "comedy",
+                runtime: 84,
+                mood: "lighthearted",
+                company: "friends",
+                description: "An affectionate and hilarious mockumentary about the world of community theatre."
+            },
+            {
+                title: "Everything Everywhere All at Once",
+                genre: "comedy",
+                runtime: 139,
+                mood: "thoughtful",
+                company: "friends",
+                description: "A wildly inventive adventure combining absurd humor, family relationships, and emotional depth."
+            },
+            {
+                title: "The Devil Wears Prada",
+                genre: "comedy",
+                runtime: 109,
+                mood: "lighthearted",
+                company: "friends",
+                description: "A witty exploration of ambition, fashion, and personal identity."
+            },
+            {
+                title: "Dead Poets Society",
+                genre: "drama",
+                runtime: 128,
+                mood: "inspired",
+                company: "alone",
+                description: "An inspiring story about creativity, individuality, and the power of the humanities."
+            },
+            {
+                title: "Singin' in the Rain",
+                genre: "musical",
+                runtime: 103,
+                mood: "lighthearted",
+                company: "friends",
+                description: "A joyful Hollywood classic celebrating filmmaking, dance, and musical comedy."
+            },
+            {
+                title: "Little Women (2019)",
+                genre: "drama",
+                runtime: 135,
+                mood: "emotional",
+                company: "alone",
+                description: "A heartfelt exploration of family, creativity, independence, and growing up."
+            }
+        ];
+
+        function recommendMovie(surprise) {
+            const company = document.getElementById("company").value;
+            const mood = document.getElementById("mood").value;
+            const genre = document.getElementById("genre").value;
+            const runtime = document.getElementById("runtime").value;
+
+            let matches = movies.filter(movie => {
+                const genreMatch =
+                    genre === "any" || movie.genre === genre;
+
+                const runtimeMatch =
+                    runtime === "any" ||
+                    (runtime === "short" && movie.runtime < 120) ||
+                    (runtime === "long" && movie.runtime >= 120);
+
+                return genreMatch && runtimeMatch;
+            });
+
+            if (surprise) {
+                matches = movies;
+            }
+
+            document.getElementById("result").style.display = "block";
+
+            if (matches.length === 0) {
+                document.getElementById("movieTitle").textContent =
+                    "No matching films";
+                document.getElementById("movieDetails").textContent = "";
+                document.getElementById("movieDescription").textContent =
+                    "Try changing your genre or runtime preferences.";
+                document.getElementById("movieReason").textContent = "";
+                return;
+            }
+
+            if (!surprise) {
+                const scoredMovies = matches.map(movie => ({
+                    ...movie,
+                    score:
+                        (movie.mood === mood ? 2 : 0) +
+                        (movie.company === company ? 1 : 0)
+                }));
+
+                const highestScore = Math.max(
+                    ...scoredMovies.map(movie => movie.score)
+                );
+
+                matches = scoredMovies.filter(
+                    movie => movie.score === highestScore
+                );
+            }
+
+            const movie = matches[
+                Math.floor(Math.random() * matches.length)
+            ];
+
+            document.getElementById("movieTitle").textContent =
+                movie.title;
+
+            document.getElementById("movieDetails").textContent =
+                movie.genre.charAt(0).toUpperCase() +
+                movie.genre.slice(1) +
+                " | " + movie.runtime + " minutes";
+
+            document.getElementById("movieDescription").textContent =
+                movie.description;
+
+            let reason = [];
+
+            if (surprise) {
+                reason.push("A surprise selection from our film collection!");
+            } else {
+                if (movie.company === company) {
+                    reason.push(
+                        company === "alone"
+                            ? "Great for a solo movie night."
+                            : "A great choice to enjoy with friends."
+                    );
+                }
+
+                if (movie.mood === mood) {
+                    reason.push("Matches your current mood.");
+                }
+
+                if (reason.length === 0) {
+                    reason.push(
+                        "The closest available match to your preferences."
+                    );
+                }
+            }
+
+            document.getElementById("movieReason").textContent =
+                reason.join(" ");
+        }
+    </script>
+
+</body>
+</html>
